@@ -27,9 +27,9 @@
 | Project | What it is |
 | --- | --- |
 | **[unlimited-messaging-mcp](https://github.com/UnlimitedMessaging/unlimited-messaging-mcp)** (this repo) | Hosted MCP server for Claude, ChatGPT, Cursor and any MCP client: setup guide and ready-to-paste configs |
-| [unlimited-messaging-sdk](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk) | OpenAPI spec, official TypeScript and Python SDKs, and the n8n node source |
+| [unlimited-messaging-sdk](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk) | OpenAPI spec, official TypeScript and Python SDKs, and the WordPress plugin source |
 | [unlimited-messaging-android](https://github.com/UnlimitedMessaging/unlimited-messaging-android) | Open source Android app: send and receive SMS from your own phone and SIM |
-| [n8n-nodes-unlimited-messaging](https://www.npmjs.com/package/n8n-nodes-unlimited-messaging) | n8n community node for WhatsApp, email and SMS workflows, no code |
+| [n8n-nodes-unlimited-messaging](https://github.com/UnlimitedMessaging/n8n-nodes-unlimited-messaging) | n8n community node for WhatsApp, email and SMS workflows, no code |
 | [unlimitedmessaging.app](https://unlimitedmessaging.app?utm_source=github&utm_medium=readme&utm_campaign=unlimited-messaging-mcp) | Website, web app, pricing and guides |
 
 <!-- um-header:end -->
@@ -241,7 +241,7 @@ Check [status.unlimitedmessaging.app](https://status.unlimitedmessaging.app), as
 - API docs: [docs.unlimitedmessaging.app](https://docs.unlimitedmessaging.app)
 - Glama: [glama.ai/mcp/connectors/app.unlimitedmessaging/mcp](https://glama.ai/mcp/connectors/app.unlimitedmessaging/mcp)
 - Official MCP Registry: [`app.unlimitedmessaging/mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=app.unlimitedmessaging)
-- SDKs: [npm](https://www.npmjs.com/package/@unlimited-messaging/sdk), [PyPI](https://pypi.org/project/unlimited-messaging), [n8n node](https://www.npmjs.com/package/n8n-nodes-unlimited-messaging)
+- SDKs: [npm](https://www.npmjs.com/package/@unlimited-messaging/sdk), [PyPI](https://pypi.org/project/unlimited-messaging), [n8n node](https://github.com/UnlimitedMessaging/n8n-nodes-unlimited-messaging)
 - Community: [Discord](https://discord.gg/danrEJV5Xx), [X](https://x.com/unlimitedmess), [Product Hunt](https://www.producthunt.com/products/unlimited-messaging)
 - Contact: contact@unlimitedmessaging.app
 
