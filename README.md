@@ -150,7 +150,7 @@ Under the hood: OAuth 2.1 authorization code flow with PKCE, dynamic client regi
 
 | Tool | What it does | Parameters |
 | --- | --- | --- |
-| `list-accounts` | Lists your linked accounts: WhatsApp numbers, email addresses (channel `EMAIL`) and SMS phones (channel `SMS`, one per SIM). | none |
+| `list-accounts` | Lists your linked accounts: WhatsApp numbers, email addresses (channel `EMAIL`, with the `senderName` recipients see) and SMS phones (channel `SMS`, one per SIM). | none |
 | `get-account` | Details and status of one account, for example to check that a WhatsApp number is `ACTIVE` after scanning the QR code. | `accountId` (required) |
 | `add-account` | Starts linking a WhatsApp number. Returns a QR code to scan from WhatsApp, **Settings > Linked devices > Link a device**. The QR code refreshes about every 20 seconds. | `mode` (optional, `stable` or `beta`, both use the same transport, kept for backwards compatibility) |
 | `add-email-account` | Connects your own mailbox. Returns the page of the web app where you enter your address and password (or a Gmail app password); the server settings are filled in for you. Your password is never asked for in the chat. | none |
@@ -169,6 +169,7 @@ SMS accounts are added from the [Android app](https://github.com/UnlimitedMessag
 | `text` | Message content. WhatsApp limits it to 1600 characters, SMS to 1530. |
 | `html` | Rich email body. WhatsApp gets it as plain text when no `text` is given. |
 | `subject` | Email subject. Required for email. |
+| `fromName` | Email only: the sender name the recipient sees next to the address, e.g. `BREEM Team`. Defaults to the account's `senderName`. |
 | `accountId` | Account to send from, optional. Without it, Unlimited Messaging uses your account on that channel. |
 | `replyToMessageId` | Reply to a message from `list-messages` instead of naming a recipient. Works on WhatsApp and email. |
 
