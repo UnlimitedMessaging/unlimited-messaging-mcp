@@ -150,11 +150,14 @@ Under the hood: OAuth 2.1 authorization code flow with PKCE, dynamic client regi
 
 | Tool | What it does | Parameters |
 | --- | --- | --- |
+| `get-started` | Setup checklist (linked account, first message, onboarding questionnaire) and what to do next. The assistant calls it at the start of a conversation. | none |
+| `answer-questionnaire` | Saves the short onboarding questionnaire answers, only after you approved the answers the assistant proposes. | `role`, `useCases`, `teamSize`, `heardFrom`, `heardFromOther` (unknown answers stay empty) |
 | `list-accounts` | Lists your linked accounts: WhatsApp numbers, email addresses (channel `EMAIL`, with the `senderName` recipients see) and SMS phones (channel `SMS`, one per SIM). | none |
 | `get-account` | Details and status of one account, for example to check that a WhatsApp number is `ACTIVE` after scanning the QR code. | `accountId` (required) |
 | `add-account` | Starts linking a WhatsApp number. Returns a QR code to scan from WhatsApp, **Settings > Linked devices > Link a device**. The QR code refreshes about every 20 seconds. | `mode` (optional, `stable` or `beta`, both use the same transport, kept for backwards compatibility) |
 | `add-email-account` | Connects your own mailbox. Returns the page of the web app where you enter your address and password (or a Gmail app password); the server settings are filled in for you. Your password is never asked for in the chat. | none |
-| `list-messages` | Browses your WhatsApp, email and SMS messages, with sender, channel and status. | `page`, `limit` (max 100), `accountId`, `channel` (`WHATSAPP`, `EMAIL`, `SMS`), `status`, `search` (all optional) |
+| `list-conversations` | Lists your conversations (threads), most recent first, with the contact, whether it is a group, the message count and the last message. Use it to find a `conversationId` by contact name or number. | `page`, `limit` (max 100), `accountId`, `channel`, `search`, `isGroup`, `after`, `before` (all optional) |
+| `list-messages` | Browses your WhatsApp, email and SMS messages, with sender, channel and status. To read one conversation, pass its `conversationId` with `sort` `asc`. | `page`, `limit` (max 100), `accountId`, `channel` (`WHATSAPP`, `EMAIL`, `SMS`), `status`, `direction` (`IN`, `OUT`), `conversationId`, `interlocutor`, `after`, `before` (ISO 8601), `isGroup`, `hasMedia`, `search`, `sort` (`desc` or `asc`) (all optional) |
 | `send-message` | Sends a message by WhatsApp, email or SMS, or on several channels at once. | see below |
 
 SMS accounts are added from the [Android app](https://github.com/UnlimitedMessaging/unlimited-messaging-android), not through MCP.
@@ -183,6 +186,7 @@ The server instructs the assistant to ask for your confirmation before every sen
 - "Email client@example.com that the order shipped, subject: Your order"
 - "Text Lea by SMS and WhatsApp: the meeting moves to 3 pm"
 - "List my latest messages"
+- "Show my conversation with Paul"
 - "Show me today's WhatsApp replies and draft answers"
 - "Reply to the last email from Paul: Friday 2 pm works"
 
@@ -192,13 +196,38 @@ The MCP server is included in every plan. Messages are never billed one by one.
 
 | | Free | Medium | Max |
 | --- | :---: | :---: | :---: |
-| Price | 0 EUR, no credit card | 19 EUR / month | 29 EUR / month |
-| Unlimited messages | yes | yes | yes |
+| Price | 0 EUR, no credit card | 13 EUR / month | 19 EUR / month |
+| Unlimited WhatsApp messages | yes | yes | yes |
 | MCP server, API, web app | yes | yes | yes |
-| WhatsApp, email and SMS | yes | yes | yes |
+| Email, SMS and multi-channel sending | yes | yes | yes |
 | "Sent with UnlimitedMessaging.app" footer | yes | no | no |
+| Webhooks, media and attachments | no | no | yes |
 
 Full comparison: [unlimitedmessaging.app/pricing](https://unlimitedmessaging.app/pricing)
+
+## AI prompt
+
+Paste this into Claude Code, Cursor, Codex, Lovable or any coding assistant to get started:
+
+~~~text
+Add Unlimited Messaging (https://unlimitedmessaging.app) to this project so it can send and receive WhatsApp, email and SMS.
+
+What it is: one API that sends from my own accounts, my WhatsApp number (linked by QR code), my mailbox (IMAP/SMTP) and my Android phone (SMS through the free open source app). The Free plan has unlimited messages and needs no credit card.
+
+Pick the integration that fits this project:
+- SDK: TypeScript `npm install @unlimited-messaging/sdk`, Python `pip install unlimited-messaging`.
+- REST API: POST https://api.unlimitedmessaging.app/message with `Authorization: Bearer <UM_API_KEY>`, up to three channels (WHATSAPP, EMAIL, SMS) in one request.
+- MCP server: https://mcp.unlimitedmessaging.app (OAuth 2.1), to send and read messages straight from an AI assistant.
+- No code: the n8n node or the WordPress / WooCommerce plugin.
+
+Steps:
+1. I sign up at https://app.unlimitedmessaging.app and link at least one account (WhatsApp, mailbox or Android phone).
+2. I create an API key there; store it as a secret named UM_API_KEY, server side only.
+3. Write the code that sends a message, and a webhook receiver if I need incoming messages (webhooks are on the Max plan).
+
+Docs: https://docs.unlimitedmessaging.app
+Ask me which channels I need and for a test phone number or email address before sending anything.
+~~~
 
 ## Good to know
 
@@ -217,7 +246,7 @@ Any client that accepts a remote MCP server: Claude.ai, Claude Desktop, Claude C
 No. Sign-in goes through OAuth: your assistant opens the sign-in page, you approve, done. API keys are only for the [REST API and SDKs](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk).
 
 **Is it free?**
-Yes. The MCP server is in every plan, including the free plan, with no credit card and unlimited messages.
+Yes. The MCP server is in every plan, including the free plan, with no credit card and unlimited WhatsApp messages.
 
 **Can the AI send a message without asking me?**
 The server tells the assistant to have you confirm every send before it goes out.
