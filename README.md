@@ -36,6 +36,8 @@
 
 <p align="center">
   <a href="https://glama.ai/mcp/connectors/app.unlimitedmessaging/mcp"><img alt="Unlimited Messaging MCP connector" src="https://glama.ai/mcp/connectors/app.unlimitedmessaging/mcp/badges/score.svg"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/UnlimitedMessaging/unlimited-messaging-mcp?style=flat-square"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/UnlimitedMessaging/unlimited-messaging-mcp"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/UnlimitedMessaging/unlimited-messaging-mcp/badge"></a>
 </p>
 
 

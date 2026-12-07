@@ -1,0 +1,11 @@
+version: 2
+
+# The repository has no package manifest: only the GitHub Actions are updated.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
